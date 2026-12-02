@@ -5,8 +5,9 @@ description: LHCb toolchain and LCG externals manifest over the bits LCG closure
 # last and shares the release build_id; the merged view itself is the release view
 # published by `bits publish --release-view` and reused by `bits enter --view`.
 # Versioned by LCG release: version_from: release takes version/tag/commit_hash
-# from the build-wide `release` variable (--set release=LCG_<N>) — same value that
-# drives defaults-lhcb's `lcg.bits: tag` and the CVMFS {release} slot.
+# from the build-wide `release` variable (--set release=LCG_<N>) — the CVMFS {release}
+# slot, and the default for defaults-lhcb's `lcg_branch`. This is the one package whose
+# hash the release moves.
 version_from: release
 view: true          # `bits enter lcg-view/<version>` auto-collapses paths onto the merged view
 requires:

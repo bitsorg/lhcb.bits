@@ -155,9 +155,10 @@ bits build --config-dir . --docker --defaults lhcb::gcc14::opt --set release=LCG
 ```
 
 A project needs neither `lcg-view` nor an LCG release: it builds against the lcg.bits and
-stacks.bits branches `release` names (`main` by default, or `--set release=LCG_110`). To
-build against another lcg.bits branch, a pull request's for example, add
-`--set lcg_branch=<branch>`. Each project is configured with `bits-toolchain.cmake`
+lcg.bits branch `release` names (`main` by default, or `--set release=LCG_110`) and the
+stacks.bits `main` branch. To build against another lcg.bits branch, a pull request's for
+example, add `--set lcg_branch=<branch>`; `--set stacks_branch=<branch>` moves the policy
+layer. Each project is configured with `bits-toolchain.cmake`
 from `lhcb-toolchains` (`CMAKE_TOOLCHAIN_FILE`): LHCb's compilation flags for the platform
 (`opt`, `dbg` or `opt+g`), the build's GCC-Toolchain and its dependencies from
 `CMAKE_PREFIX_PATH`. It builds with Ninja and, for Rec, Moore and DaVinci, without the
@@ -236,7 +237,8 @@ when a tag or source does not follow the version: that needs an override by hand
 ## Notes for LHCb users
 
 - **Releases.** The release comes from the command line; the default `main` follows the
-  main branches of lcg.bits and stacks.bits; `lcg_branch` moves lcg.bits alone. The
+  main branch of lcg.bits, with stacks.bits on `main` unless `stacks_branch` says
+  otherwise; `lcg_branch` moves lcg.bits alone. The
   versions are LHCb's in any case ([LHCb versions](#lhcb-versions)).
 - **CVMFS layout.** Builds publish under `/cvmfs/bits.cern.ch/lhcb` with the shared
   [stacks.bits layout](https://github.com/bitsorg/stacks.bits#cvmfs-layout); only the
