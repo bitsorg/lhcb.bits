@@ -58,6 +58,10 @@ postfix=""
 plat="${LCG_PLATFORM:-${EFFECTIVE_ARCHITECTURE:?}}"
 
 wd="${WORK_DIR:-${BITS_WORK_DIR:-$PWD}}"
+mkdir -p "$INSTALLROOT/etc/lcg-view"
+# --entries: per package its line, version-revision, family, arch and CVMFS
+# templates, for the rewrite of the manifest on a CVMFS publish (below).
+# --add: the GCC-Toolchain is own_hash, under an arch the scan does not cover.
 "${BITS_SCRIPT_DIR:?}/bits" overlay lcg \
     --architecture "$EFFECTIVE_ARCHITECTURE" \
     --work-dir "$wd" \
@@ -65,48 +69,9 @@ wd="${WORK_DIR:-${BITS_WORK_DIR:-$PWD}}"
     --version-number "$relnum" \
     --postfix "$postfix" \
     --out "$INSTALLROOT" \
-    --closure "$INSTALLROOT/.meta.json"
-manifest="$INSTALLROOT/$release$postfix/LCG_externals_$plat.txt"
-
-# Per-entry publish identity (the package's own CVMFS templates, version-revision,
-# family, arch) for the CVMFS rewrite below; plus the GCC-Toolchain line for the
-# LHCb toolchain: own_hash, so it lives under a build-type-neutral arch that the
-# overlay scan does not cover.
-mkdir -p "$INSTALLROOT/etc/lcg-view"
-python3 - "$wd" "$EFFECTIVE_ARCHITECTURE" "$manifest" "$INSTALLROOT/etc/lcg-view/entries.json" <<\PY
-import json, os, sys
-sys.path.insert(0, os.environ["BITS_SCRIPT_DIR"])
-from bits_helpers.overlay.lcg import closure_of, collect, manifest_line
-wd, arch, manifest, out = sys.argv[1:]
-records, _, errors = collect(wd, arch, closure_of(os.environ["INSTALLROOT"] + "/.meta.json"))
-if errors:
-    sys.exit("lcg-view: " + "; ".join(errors))
-gcc = os.environ.get("GCC_TOOLCHAIN_ROOT")
-if gcc:
-    try:
-        with open(os.path.join(gcc, ".meta.json")) as fh:
-            records["GCC-Toolchain"] = (gcc, json.load(fh))
-    except (OSError, ValueError) as exc:
-        sys.exit("lcg-view: cannot read GCC-Toolchain .meta.json: %s" % exc)
-entries = []
-for name, (install_dir, meta) in sorted(records.items()):
-    pkg = meta["package"]
-    rev = str(pkg.get("revision") or "")
-    entry = {
-        "name": name,
-        "line": manifest_line(name, os.path.abspath(install_dir), meta),
-        "pkg": pkg["name"], "version": pkg["version"], "revision": rev,
-        "tag": pkg["version"] + ("-" + rev if rev else ""),
-        "family": pkg.get("pkg_family") or "",
-        "arch": pkg.get("effective_architecture") or arch,
-        "templates": meta.get("cvmfs_templates") or {}}
-    entries.append(entry)
-    if name == "GCC-Toolchain":
-        with open(manifest, "a") as fh:
-            fh.write(entry["line"] + "\n")
-with open(out, "w") as fh:
-    json.dump(entries, fh, indent=1)
-PY
+    --closure "$INSTALLROOT/.meta.json" \
+    --entries "$INSTALLROOT/etc/lcg-view/entries.json" \
+    ${GCC_TOOLCHAIN_ROOT:+--add "GCC-Toolchain=$GCC_TOOLCHAIN_ROOT"}
 
 # On a CVMFS publish (bits cvmfs publish: INSTALL_BASE under /cvmfs, templated
 # layout) the manifest must name where the OTHER packages are published. That is
