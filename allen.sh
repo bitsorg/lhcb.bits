@@ -29,6 +29,8 @@ build_requires:
   - bits-recipe-tools
   - CMake
   - ninja
+  # its tests: gaudi_add_pytest (pytest)
+  - pytest
 license: Apache-2.0
 ---
 #!/bin/bash -e
@@ -42,7 +44,7 @@ function Configure() {
     -DCMAKE_TOOLCHAIN_FILE="$LCG_TOOLCHAINS_DIR/bits-toolchain.cmake" \
     -DLCG_PLATFORM="${LCG_PLATFORM:-$EFFECTIVE_ARCHITECTURE}" \
     -DCMAKE_INSTALL_PREFIX="$INSTALLROOT" \
-    -DBUILD_TESTING=OFF -DSTANDALONE=OFF   # Allen turns its tests on anyway (Catch2)
+    -DBUILD_TESTING=ON -DSTANDALONE=OFF   # v9r4 sets up test targets even without tests
 }
 
 function PostInstall() {

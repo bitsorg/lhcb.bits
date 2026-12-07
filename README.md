@@ -168,7 +168,8 @@ tests are built, not run. LHCb, Rec and DaVinci do not configure with `BUILD_TES
 (their CMakeLists use test targets that are then never created); LHCb's tests link
 `GaudiTestSuiteLib`, which Gaudi builds only with its tests; and Allen's installed config
 turns the tests on for Moore anyway. Their test tools (Catch2, pytest, coverage) are build
-requirements only. Detector and Lbcom build without tests; Allen builds its own. A recipe requires the
+requirements only. Detector and Lbcom build without tests; Allen with them (v9r4 sets up its test targets
+without checking BUILD_TESTING). A recipe requires the
 project below it, the externals of its `cmake/<Project>Dependencies.cmake`, the Python
 modules its python packages import (for Moore also scikit-learn and matplotlib, which its
 Hlt2Conf bandwidth test scripts import) and the data packages it finds with `find_data_package`. A data package is installed as `<prefix>/<name>/<version>`, where
