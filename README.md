@@ -124,19 +124,19 @@ the manifest and toolchain, build `lcg-externals` instead.
 ### The LHCb projects as bits packages
 
 The projects up to DaVinci also build as bits packages, at the versions of the LHCb stack
-`RTA/2026.08.30` (LCG 108c, in
-[lhcbstacks](https://gitlab.cern.ch/lhcb-core/lhcbstacks/-/blob/master/data/stacks/RTA/2026.08.30.yml)):
+`RTA/2026.12.04` (LCG 108c, in
+[lhcbstacks](https://gitlab.cern.ch/lhcb-core/lhcbstacks/-/blob/master/data/stacks/RTA/2026.12.04.yml)):
 
 | Project | Version | Project | Version |
 |---|---|---|---|
-| Gaudi | `v40r5` | Rec | `v41r1` |
-| Detector | `v3r17` | Allen | `v9r1` (CPU) |
-| LHCb | `v60r1` | Moore | `v60r1` |
-| Lbcom | `v40r1` | DaVinci | `v68r1` |
+| Gaudi | `v41r0` | Rec | `v41r4` |
+| Detector | `v3r20` | Allen | `v9r4` (CPU) |
+| LHCb | `v60r4` | Moore | `v60r4` |
+| Lbcom | `v40r4` | DaVinci | `v68r3` |
 
-with the data packages they look for, at their versions of that date: FieldMap `v5r11`,
-ParamFiles `v8r72`, PRConfig `v1r116`, RawEventFormat `v1r10p1`, TCK/HltTCK `v3r19p29`,
-TMVAWeights `v1r20`, AppConfig `v3r469`, SprucingConfig `v26r7p2` and QMTestFiles `v1r3`.
+with the data packages they look for, at their versions of that date: FieldMap `v5r12`,
+ParamFiles `v8r74`, PRConfig `v1r120`, RawEventFormat `v1r10p1`, TCK/HltTCK `v3r19p29`,
+TMVAWeights `v1r20`, AppConfig `v3r473`, SprucingConfig `v26r7p4` and QMTestFiles `v1r3`.
 Not built by the CI yet; DaVinci and every project below it build with these commands
 (`x86_64-el9`, `gcc14`, `opt`, `LCG_110`, in Docker). In a checkout of this repository:
 
@@ -192,7 +192,6 @@ defaults work around it. Each workaround goes when the project or lcg.bits fixes
 
 | Where | Workaround | Why |
 |---|---|---|
-| `detector.sh` | `Prepare` makes the installed `DetectorConfig.cmake` set `DETECTOR_USE_SIMPLE_CONDDB` before it includes `DetectorDependencies.cmake` | `DetectorDependencies.cmake` otherwise looks for GitCondDB in the projects using Detector, which is built with `simple_conddb_cxx` |
 | `rec.sh` | `XGBoost_EXTRA_INCLUDE_DIR` preset to xgboost's include directory | Rec's `FindXGBoost.cmake` requires rabit headers, which xgboost does not install and Rec does not include |
 | `python.sh`, `gdbm.sh` | A copy of lcg.bits' Python, built with GNU dbm (static) | Without GNU dbm, Python 3.12 writes Gaudi's `Gaudi.confdb2` with ndbm, as `Gaudi.confdb2.db` |
 | `defaults-lhcb.sh` | scikit-learn pinned by hand to LHCb's 1.5.2, with LHCb's dependencies | lcg.bits' 1.9.0 needs meson >= 1.9 (LHCb's is 1.3.2) and pyarrow |

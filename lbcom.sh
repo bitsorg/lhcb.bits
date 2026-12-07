@@ -1,7 +1,7 @@
 package: Lbcom
 description: LHCb components shared by the applications
 version: "%(tag_basename)s"
-tag: "v40r1"   # LHCb stack RTA/2026.08.30 (LCG 108c)
+tag: "v40r4"   # LHCb stack RTA/2026.12.04 (LCG 108c)
 source: https://gitlab.cern.ch/lhcb/Lbcom.git
 requires:
   # LbcomDependencies.cmake

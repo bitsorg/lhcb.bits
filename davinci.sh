@@ -1,7 +1,7 @@
 package: DaVinci
 description: The LHCb analysis application
 version: "%(tag_basename)s"
-tag: "v68r1"   # LHCb stack RTA/2026.08.30 (LCG 108c)
+tag: "v68r3"   # LHCb stack RTA/2026.12.04 (LCG 108c)
 source: https://gitlab.cern.ch/lhcb/DaVinci.git
 requires:
   # DaVinciDependencies.cmake

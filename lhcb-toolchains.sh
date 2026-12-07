@@ -1,7 +1,7 @@
 package: lhcb-toolchains
 description: LHCb's lcg-toolchains fragments (compiler flags, package handling), and bits-toolchain.cmake that the LHCb projects build with
 version: "%(short_hash)s"
-tag: "e5d8a399ab8d815e38ee9f1172ed24dbfe890daf"   # master of 2026-07-29 (LHCB_11 added)
+tag: "74d7f57e2b62a46c38ff7e5e7745c683c1b44001"   # master of 2026-12-03
 source: https://gitlab.cern.ch/lhcb-core/lcg-toolchains.git
 build_requires:
   - bits-recipe-tools

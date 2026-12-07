@@ -1,7 +1,7 @@
 package: Gaudi
 description: The Gaudi event-processing framework
 version: "%(tag_basename)s"
-tag: "v40r5"   # LHCb stack RTA/2026.08.30 (LCG 108c)
+tag: "v41r0"   # LHCb stack RTA/2026.12.04 (LCG 108c)
 source: https://gitlab.cern.ch/gaudi/Gaudi.git
 requires:
   # GaudiDependencies.cmake

@@ -1,7 +1,7 @@
 package: LHCb
 description: The LHCb core software (event model, conditions, I/O)
 version: "%(tag_basename)s"
-tag: "v60r1"   # LHCb stack RTA/2026.08.30 (LCG 108c)
+tag: "v60r4"   # LHCb stack RTA/2026.12.04 (LCG 108c)
 source: https://gitlab.cern.ch/lhcb/LHCb.git
 requires:
   # LHCbDependencies.cmake
@@ -21,7 +21,6 @@ requires:
   - rangev3
   - ROOT
   - tbb
-  - Vc
   - vdt
   - XercesC
   - yamlcpp

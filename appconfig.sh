@@ -1,7 +1,7 @@
 package: AppConfig
 description: LHCb data package AppConfig (application options)
 version: "%(tag_basename)s"
-tag: "v3r469"
+tag: "v3r473"
 source: https://gitlab.cern.ch/lhcb-datapkg/AppConfig.git
 build_requires:
   - bits-recipe-tools

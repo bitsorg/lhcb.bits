@@ -1,7 +1,7 @@
 package: SprucingConfig
 description: LHCb data package SprucingConfig (sprucing configuration)
 version: "%(tag_basename)s"
-tag: "v26r7p2"
+tag: "v26r7p4"
 source: https://gitlab.cern.ch/lhcb-datapkg/SprucingConfig.git
 build_requires:
   - bits-recipe-tools

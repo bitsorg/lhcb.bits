@@ -1,7 +1,7 @@
 package: Rec
 description: The LHCb reconstruction
 version: "%(tag_basename)s"
-tag: "v41r1"   # LHCb stack RTA/2026.08.30 (LCG 108c)
+tag: "v41r4"   # LHCb stack RTA/2026.12.04 (LCG 108c)
 source: https://gitlab.cern.ch/lhcb/Rec.git
 requires:
   # RecDependencies.cmake
@@ -13,11 +13,11 @@ requires:
   - clhep
   - eigen
   - fastjet
+  - fjcontrib
   - fmt
   - GSL
   - jsonmcpp
   - Python
-  - Vc
   - vdt
   - xgboost
   - catboost
@@ -32,7 +32,8 @@ build_requires:
   - bits-recipe-tools
   - CMake
   - ninja
-  # its tests: gaudi_add_pytest
+  # its tests: RecDependencies.cmake (Catch2), gaudi_add_pytest (pytest)
+  - Catch2
   - pytest
 license: GPL-3.0-only
 ---

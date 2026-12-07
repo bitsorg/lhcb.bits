@@ -1,7 +1,7 @@
 package: Moore
 description: The LHCb trigger and sprucing applications
 version: "%(tag_basename)s"
-tag: "v60r1"   # LHCb stack RTA/2026.08.30 (LCG 108c)
+tag: "v60r4"   # LHCb stack RTA/2026.12.04 (LCG 108c)
 source: https://gitlab.cern.ch/lhcb/Moore.git
 requires:
   # MooreDependencies.cmake

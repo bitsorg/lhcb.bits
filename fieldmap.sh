@@ -1,7 +1,7 @@
 package: FieldMap
 description: LHCb data package FieldMap (magnetic field maps)
 version: "%(tag_basename)s"
-tag: "v5r11"
+tag: "v5r12"
 source: https://gitlab.cern.ch/lhcb-datapkg/FieldMap.git
 build_requires:
   - bits-recipe-tools

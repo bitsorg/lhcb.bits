@@ -1,7 +1,7 @@
 package: ParamFiles
 description: LHCb data package ParamFiles (parameter files)
 version: "%(tag_basename)s"
-tag: "v8r72"
+tag: "v8r74"
 source: https://gitlab.cern.ch/lhcb-datapkg/ParamFiles.git
 build_requires:
   - bits-recipe-tools

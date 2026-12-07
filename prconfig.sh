@@ -1,7 +1,7 @@
 package: PRConfig
 description: LHCb data package PRConfig (performance and regression test configuration)
 version: "%(tag_basename)s"
-tag: "v1r116"
+tag: "v1r120"
 source: https://gitlab.cern.ch/lhcb-datapkg/PRConfig.git
 build_requires:
   - bits-recipe-tools
