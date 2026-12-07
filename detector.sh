@@ -15,6 +15,8 @@ requires:
   - Boost
   - rangev3
   - tbb
+  # with ROOT >= 6.40
+  - pcre2
 build_requires:
   - lhcb-toolchains
   - "GCC-Toolchain:(?!osx)"

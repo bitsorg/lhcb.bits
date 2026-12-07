@@ -209,8 +209,11 @@ packages' tags of its date, in these recipes.
 
 ## LHCb versions
 
-The externals are built at the versions of LHCb's own LCG flavour (now `LCG_108c`
-`LHCB_11`), not those of the LCG release the recipes come from. `defaults-lhcb.sh` carries
+The externals are built at the versions of LHCb's own LCG flavour (`LCG_108c` `LHCB_11` on
+the `main` and `LCG_108c` branches), not those of the LCG release the recipes come from. On
+the `LCG_110c` branch, for which LHCb has no flavour yet, they are lcg.bits' own, except
+DD4hep, tbb, lhapdf and powheg-box-v2, kept at LHCb's newer 108c versions, and Python,
+which is this repository's own `python.sh`. `defaults-lhcb.sh` carries
 them as overrides, generated between two marker lines by `tools/lcg-deltas.py` from
 LHCb's [lcg-toolchains](https://gitlab.cern.ch/lhcb-core/lcg-toolchains); entries written by
 hand outside the markers win (the LHCb projects, the LHCb generator variants, scikit-learn). To move to
