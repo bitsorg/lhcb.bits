@@ -39,6 +39,9 @@ license: Apache-2.0
 MODULE_OPTIONS="--bin --lib --cmake"
 
 function Configure() {
+  # Gaudi.confdb2 needs Python's default dbm to be dbm.sqlite3 (3.13), GaudiPluginService's
+  # cpluginsvc needs ctypes: Python's configure drops either silently without their headers.
+  python3 -c 'import dbm.sqlite3, ctypes'
   # LHCb's flags for the platform (opt, dbg, opt+g) decide, CMAKE_BUILD_TYPE unset; the
   # externals are this package's dependencies. Tests are configured (built, not run):
   # LHCb's test code links GaudiTestSuiteLib, which Gaudi builds only with its tests.

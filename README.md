@@ -194,7 +194,6 @@ defaults work around it. Each workaround goes when the project or lcg.bits fixes
 | Where | Workaround | Why |
 |---|---|---|
 | `rec.sh` | `XGBoost_EXTRA_INCLUDE_DIR` preset to xgboost's include directory | Rec's `FindXGBoost.cmake` requires rabit headers, which xgboost does not install and Rec does not include |
-| `python.sh`, `gdbm.sh` | A copy of lcg.bits' Python, built with GNU dbm (static) | Without GNU dbm, Python 3.12 writes Gaudi's `Gaudi.confdb2` with ndbm, as `Gaudi.confdb2.db` |
 | `defaults-lhcb.sh` | scikit-learn pinned by hand to LHCb's 1.5.2, with LHCb's dependencies | lcg.bits' 1.9.0 needs meson >= 1.9 (LHCb's is 1.3.2) and pyarrow |
 | `detector.sh` | `PostInstall` removes `bin/run` | Detector installs its wrapper for running from the build tree, which names only the build area |
 
@@ -212,8 +211,7 @@ packages' tags of its date, in these recipes.
 The externals are built at the versions of LHCb's own LCG flavour (`LCG_108c` `LHCB_11` on
 the `main` and `LCG_108c` branches), not those of the LCG release the recipes come from. On
 the `LCG_110c` branch, for which LHCb has no flavour yet, they are lcg.bits' own, except
-DD4hep, tbb, lhapdf and powheg-box-v2, kept at LHCb's newer 108c versions, and Python,
-which is this repository's own `python.sh`. `defaults-lhcb.sh` carries
+DD4hep, tbb, lhapdf and powheg-box-v2, kept at LHCb's newer 108c versions. `defaults-lhcb.sh` carries
 them as overrides, generated between two marker lines by `tools/lcg-deltas.py` from
 LHCb's [lcg-toolchains](https://gitlab.cern.ch/lhcb-core/lcg-toolchains); entries written by
 hand outside the markers win (the LHCb projects, the LHCb generator variants, scikit-learn). To move to
@@ -265,7 +263,6 @@ when a tag or source does not follow the version: that needs an override by hand
 | `gaudi.sh`, `detector.sh`, `lhcb.sh`, `lbcom.sh`, `rec.sh`, `allen.sh`, `moore.sh`, `davinci.sh` | The LHCb projects up to DaVinci ([The LHCb projects as bits packages](#the-lhcb-projects-as-bits-packages)). |
 | `fieldmap.sh`, `paramfiles.sh`, `prconfig.sh`, `raweventformat.sh`, `hlttck.sh`, `tmvaweights.sh`, `appconfig.sh`, `sprucingconfig.sh`, `qmtestfiles.sh` | The LHCb data packages the projects find. |
 | `lhcb-toolchains.sh`, `simple_conddb_cxx.sh` | LHCb's toolchain fragments (its lcg-toolchains repository), which the `lcg-view` toolchain includes, with `bits-toolchain.cmake`, which the projects build with; and the conditions reader Detector uses. |
-| `python.sh`, `gdbm.sh` | Temporary: lcg.bits' Python with GNU dbm (static), so that Python 3.12 writes Gaudi's `Gaudi.confdb2` with `dbm.gnu`. |
 
 ## More information
 
