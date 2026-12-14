@@ -33,6 +33,12 @@ build_requires:
   - pytest
   - coverage
 license: Apache-2.0
+# What its modulefile adds (PostInstall), for the build environment too (init.sh):
+# a package built or tested on it sees what bits enter gives. Not GAUDI_PLUGIN_PATH:
+# unset, Gaudi finds plugins on LD_LIBRARY_PATH, and a project's build its own.
+prepend_path:
+  PYTHONPATH: "$GAUDI_ROOT/python"
+  ROOT_INCLUDE_PATH: "$GAUDI_ROOT/include"
 ---
 #!/bin/bash -e
 . $(bits-include CMakeRecipe)

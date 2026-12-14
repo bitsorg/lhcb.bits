@@ -32,6 +32,14 @@ build_requires:
   # its tests: gaudi_add_pytest (pytest)
   - pytest
 license: Apache-2.0
+# What its modulefile adds (PostInstall), for the build environment too (init.sh):
+# a package built or tested on it sees what bits enter gives. Not GAUDI_PLUGIN_PATH:
+# unset, Gaudi finds plugins on LD_LIBRARY_PATH, and a project's build its own.
+env:
+  ALLEN_INSTALL_DIR: "$ALLEN_ROOT"
+prepend_path:
+  PYTHONPATH: "$ALLEN_ROOT/python"
+  ROOT_INCLUDE_PATH: "$ALLEN_ROOT/include"
 ---
 #!/bin/bash -e
 . $(bits-include CMakeRecipe)

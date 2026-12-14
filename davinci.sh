@@ -26,6 +26,12 @@ build_requires:
   # its tests: gaudi_add_pytest
   - pytest
 license: GPL-3.0-only
+# What its modulefile adds (PostInstall), for the build environment too (init.sh):
+# a package built or tested on it sees what bits enter gives. Not GAUDI_PLUGIN_PATH:
+# unset, Gaudi finds plugins on LD_LIBRARY_PATH, and a project's build its own.
+prepend_path:
+  PYTHONPATH: "$DAVINCI_ROOT/python"
+  ROOT_INCLUDE_PATH: "$DAVINCI_ROOT/include"
 ---
 #!/bin/bash -e
 . $(bits-include CMakeRecipe)

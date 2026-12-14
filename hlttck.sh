@@ -5,6 +5,11 @@ tag: "v3r19p29"
 source: https://gitlab.cern.ch/lhcb-datapkg/TCK/HltTCK.git
 build_requires:
   - bits-recipe-tools
+# What its modulefile adds (PostInstall), for the build environment too (init.sh):
+# a package built or tested on it sees what bits enter gives. Not GAUDI_PLUGIN_PATH:
+# unset, Gaudi finds plugins on LD_LIBRARY_PATH, and a project's build its own.
+env:
+  HLTTCKROOT: "$HLTTCK_ROOT/TCK/HltTCK/%(version)s"
 ---
 #!/bin/bash -e
 # Installed as <prefix>/TCK/HltTCK/<version>, where LHCb's find_data_package looks

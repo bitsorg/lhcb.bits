@@ -36,6 +36,15 @@ build_requires:
   - Catch2
   - pytest
 license: GPL-3.0-only
+# What its modulefile adds (PostInstall), for the build environment too (init.sh):
+# a package built or tested on it sees what bits enter gives. Not GAUDI_PLUGIN_PATH:
+# unset, Gaudi finds plugins on LD_LIBRARY_PATH, and a project's build its own.
+env:
+  FUNCTORFACTORY_COMPILER: "GNU"
+  FUNCTORFACTORY_PRECOMPILED_HEADER: "$REC_ROOT/include/Functors/JIT_includes.h"
+prepend_path:
+  PYTHONPATH: "$REC_ROOT/python"
+  ROOT_INCLUDE_PATH: "$REC_ROOT/include"
 ---
 #!/bin/bash -e
 . $(bits-include CMakeRecipe)
