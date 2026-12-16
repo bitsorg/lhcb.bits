@@ -254,6 +254,9 @@ when a tag or source does not follow the version: that needs an override by hand
 
 ## Files
 
+Package recipes are in [`recipes/`](recipes), one per package, as in lcg.bits; the
+root keeps the defaults profile, the CVMFS layout, [`patches/`](patches) and `tools/`.
+
 | File | Role |
 |---|---|
 | `defaults-lhcb.sh` | LHCb overlay on the stacks.bits base: the versions of LHCb's LCG flavour (generated), LHCb generator variants, and DD4hep built minimal (Geant4, LCIO and EDM4hep disabled) with Geant4 units. The CVMFS layout is in `cvmfs.yaml`. |
