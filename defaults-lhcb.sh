@@ -119,13 +119,12 @@ overrides:
     sources:
       - https://lcgpackages.web.cern.ch/tarFiles/sources/MCGeneratorsTarFiles/MG5_aMC_v3.5.9.tar.gz
 
-# LHCb DD4hep is built minimal (ROOT/XercesC geometry only), like lcgcmake's
-# heptools-lhcbsetup. Disabling these backends prunes them from DD4hep's requires
-# (and thus from the externals closure — none are LHCb top-level externals in
-# dev4lhcb.json); lcg.bits/DD4hep.sh then sets -DDD4HEP_USE_* OFF automatically
-# because their <PKG>_ROOT is unset. (podio drops out with EDM4hep/LCIO.)
+# LHCb DD4hep keeps Geant4: DDG4 is what Gaussino and DD4hepDDG4 build on, and
+# heptools-lhcbsetup only appears to drop it — its -DD4HEP_USE_GEANT4=OFF is one
+# D short of the real option, so upstream never disabled it either. The LCIO and
+# EDM4hep backends stay pruned from DD4hep's requires (podio goes with them);
+# lcg.bits/dd4hep.sh follows each <PKG>_ROOT, so the -DDD4HEP_USE_* follow too.
 disable:
-  - Geant4
   - LCIO
   - EDM4hep
 ---
