@@ -1,7 +1,7 @@
 package: Gaudi
 description: The Gaudi event-processing framework
 version: "%(tag_basename)s"
-tag: "v40r5"   # LHCb stack RTA/2026.08.30 (LCG 108c)
+tag: "v41r0"   # LHCb stack RTA/2026.12.04 (LCG 108c)
 source: https://gitlab.cern.ch/gaudi/Gaudi.git
 requires:
   # GaudiDependencies.cmake
@@ -33,12 +33,21 @@ build_requires:
   - pytest
   - coverage
 license: Apache-2.0
+# What its modulefile adds (PostInstall), for the build environment too (init.sh):
+# a package built or tested on it sees what bits enter gives. Not GAUDI_PLUGIN_PATH:
+# unset, Gaudi finds plugins on LD_LIBRARY_PATH, and a project's build its own.
+prepend_path:
+  PYTHONPATH: "$GAUDI_ROOT/python"
+  ROOT_INCLUDE_PATH: "$GAUDI_ROOT/include"
 ---
 #!/bin/bash -e
 . $(bits-include CMakeRecipe)
 MODULE_OPTIONS="--bin --lib --cmake"
 
 function Configure() {
+  # Gaudi.confdb2 needs Python's default dbm to be dbm.sqlite3 (3.13), GaudiPluginService's
+  # cpluginsvc needs ctypes: Python's configure drops either silently without their headers.
+  python3 -c 'import dbm.sqlite3, ctypes'
   # LHCb's flags for the platform (opt, dbg, opt+g) decide, CMAKE_BUILD_TYPE unset; the
   # externals are this package's dependencies. Tests are configured (built, not run):
   # LHCb's test code links GaudiTestSuiteLib, which Gaudi builds only with its tests.

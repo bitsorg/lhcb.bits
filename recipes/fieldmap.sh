@@ -1,13 +1,19 @@
 package: FieldMap
 description: LHCb data package FieldMap (magnetic field maps)
 version: "%(tag_basename)s"
-tag: "v5r11"
+tag: "v5r12"
 source: https://gitlab.cern.ch/lhcb-datapkg/FieldMap.git
 build_requires:
   - bits-recipe-tools
   # Its Makefile converts the .cdf maps to the .bin ones LHCb reads, with numpy.
   - Python
   - numpy
+# What its modulefile adds (PostInstall), for the build environment too (init.sh):
+# a package built or tested on it sees what bits enter gives. Not GAUDI_PLUGIN_PATH:
+# unset, Gaudi finds plugins on LD_LIBRARY_PATH, and a project's build its own.
+env:
+  FIELDMAPROOT: "$FIELDMAP_ROOT/FieldMap/%(version)s"
+  FIELDMAP: "$FIELDMAP_ROOT/FieldMap/%(version)s/cdf/field047.cdf"
 ---
 #!/bin/bash -e
 # Installed as <prefix>/FieldMap/<version>, where LHCb's find_data_package looks

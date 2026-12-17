@@ -1,49 +1,30 @@
-package: LHCb
-description: The LHCb core software (event model, conditions, I/O)
+package: Rec
+description: The LHCb reconstruction
 version: "%(tag_basename)s"
-tag: "v60r1"   # LHCb stack RTA/2026.08.30 (LCG 108c)
-source: https://gitlab.cern.ch/lhcb/LHCb.git
+tag: "v41r4"   # LHCb stack RTA/2026.12.04 (LCG 108c)
+source: https://gitlab.cern.ch/lhcb/Rec.git
 requires:
-  # LHCbDependencies.cmake
-  - Gaudi
-  - Detector
-  - DD4hep
+  # RecDependencies.cmake
+  - Lbcom
   - AIDA
   - Boost
+  - ROOT
+  - blas
   - clhep
   - eigen
+  - fastjet
+  - fjcontrib
   - fmt
   - GSL
   - jsonmcpp
-  - onnxruntime
-  - OpenSSL
   - Python
-  - rangev3
-  - ROOT
-  - tbb
-  - Vc
   - vdt
-  - XercesC
+  - xgboost
+  - catboost
+  - flatbuffers
   - yamlcpp
-  - libgit2
-  - zeromq
-  - libsodium
-  - cppzmq
-  - zstd
-  - RELAX
-  - blas
-  - torch
-  - FieldMap
-  - ParamFiles
-  - PRConfig
-  - RawEventFormat
-  - HltTCK
+  - TMVAWeights
   # Python modules its python packages import
-  - PyYAML
-  - click
-  - pydot
-  - pydantic
-  - wrapt
   - future
 build_requires:
   - lhcb-toolchains
@@ -51,10 +32,19 @@ build_requires:
   - bits-recipe-tools
   - CMake
   - ninja
-  # its tests: LHCbDependencies.cmake (Catch2), gaudi_add_pytest (pytest)
+  # its tests: RecDependencies.cmake (Catch2), gaudi_add_pytest (pytest)
   - Catch2
   - pytest
 license: GPL-3.0-only
+# What its modulefile adds (PostInstall), for the build environment too (init.sh):
+# a package built or tested on it sees what bits enter gives. Not GAUDI_PLUGIN_PATH:
+# unset, Gaudi finds plugins on LD_LIBRARY_PATH, and a project's build its own.
+env:
+  FUNCTORFACTORY_COMPILER: "GNU"
+  FUNCTORFACTORY_PRECOMPILED_HEADER: "$REC_ROOT/include/Functors/JIT_includes.h"
+prepend_path:
+  PYTHONPATH: "$REC_ROOT/python"
+  ROOT_INCLUDE_PATH: "$REC_ROOT/include"
 ---
 #!/bin/bash -e
 . $(bits-include CMakeRecipe)
@@ -68,7 +58,8 @@ function Configure() {
     -DCMAKE_TOOLCHAIN_FILE="$LCG_TOOLCHAINS_DIR/bits-toolchain.cmake" \
     -DLCG_PLATFORM="${LCG_PLATFORM:-$EFFECTIVE_ARCHITECTURE}" \
     -DCMAKE_INSTALL_PREFIX="$INSTALLROOT" \
-    -DBUILD_TESTING=ON
+    -DBUILD_TESTING=ON -DBUILD_FUNCTOR_CACHE=OFF \
+    -DXGBoost_EXTRA_INCLUDE_DIR="$XGBOOST_ROOT/include"  # xgboost installs no rabit/ (unused by Rec)
 }
 
 function PostInstall() {
@@ -76,8 +67,7 @@ function PostInstall() {
 prepend-path PYTHONPATH        \$PKG_ROOT/python
 prepend-path ROOT_INCLUDE_PATH \$PKG_ROOT/include
 prepend-path GAUDI_PLUGIN_PATH \$PKG_ROOT/lib
-setenv PYTHONHASHSEED       0
-setenv OPENBLAS_NUM_THREADS 1
-setenv OMP_THREAD_LIMIT     1
+setenv FUNCTORFACTORY_COMPILER GNU
+setenv FUNCTORFACTORY_PRECOMPILED_HEADER \$PKG_ROOT/include/Functors/JIT_includes.h
 EoF
 }

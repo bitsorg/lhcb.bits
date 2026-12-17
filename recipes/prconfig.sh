@@ -1,11 +1,19 @@
 package: PRConfig
 description: LHCb data package PRConfig (performance and regression test configuration)
 version: "%(tag_basename)s"
-tag: "v1r116"
+tag: "v1r120"
 source: https://gitlab.cern.ch/lhcb-datapkg/PRConfig.git
 build_requires:
   - bits-recipe-tools
 license: GPL-3.0-only
+# What its modulefile adds (PostInstall), for the build environment too (init.sh):
+# a package built or tested on it sees what bits enter gives. Not GAUDI_PLUGIN_PATH:
+# unset, Gaudi finds plugins on LD_LIBRARY_PATH, and a project's build its own.
+env:
+  PRCONFIGROOT: "$PRCONFIG_ROOT/PRConfig/%(version)s"
+  PRCONFIGOPTS: "$PRCONFIG_ROOT/PRConfig/%(version)s/options"
+prepend_path:
+  PYTHONPATH: "$PRCONFIG_ROOT/PRConfig/%(version)s/python"
 ---
 #!/bin/bash -e
 # Installed as <prefix>/PRConfig/<version>, where LHCb's find_data_package looks

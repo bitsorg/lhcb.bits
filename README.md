@@ -124,19 +124,19 @@ the manifest and toolchain, build `lcg-externals` instead.
 ### The LHCb projects as bits packages
 
 The projects up to DaVinci also build as bits packages, at the versions of the LHCb stack
-`RTA/2026.08.30` (LCG 108c, in
-[lhcbstacks](https://gitlab.cern.ch/lhcb-core/lhcbstacks/-/blob/master/data/stacks/RTA/2026.08.30.yml)):
+`RTA/2026.12.04` (LCG 108c, in
+[lhcbstacks](https://gitlab.cern.ch/lhcb-core/lhcbstacks/-/blob/master/data/stacks/RTA/2026.12.04.yml)):
 
 | Project | Version | Project | Version |
 |---|---|---|---|
-| Gaudi | `v40r5` | Rec | `v41r1` |
-| Detector | `v3r17` | Allen | `v9r1` (CPU) |
-| LHCb | `v60r1` | Moore | `v60r1` |
-| Lbcom | `v40r1` | DaVinci | `v68r1` |
+| Gaudi | `v41r0` | Rec | `v41r4` |
+| Detector | `v3r20` | Allen | `v9r4` (CPU) |
+| LHCb | `v60r4` | Moore | `v60r4` |
+| Lbcom | `v40r4` | DaVinci | `v68r3` |
 
-with the data packages they look for, at their versions of that date: FieldMap `v5r11`,
-ParamFiles `v8r72`, PRConfig `v1r116`, RawEventFormat `v1r10p1`, TCK/HltTCK `v3r19p29`,
-TMVAWeights `v1r20`, AppConfig `v3r469`, SprucingConfig `v26r7p2` and QMTestFiles `v1r3`.
+with the data packages they look for, at their versions of that date: FieldMap `v5r12`,
+ParamFiles `v8r74`, PRConfig `v1r120`, RawEventFormat `v1r10p1`, TCK/HltTCK `v3r19p29`,
+TMVAWeights `v1r20`, AppConfig `v3r473`, SprucingConfig `v26r7p4` and QMTestFiles `v1r3`.
 Not built by the CI yet; DaVinci and every project below it build with these commands
 (`x86_64-el9`, `gcc14`, `opt`, `LCG_110`, in Docker). In a checkout of this repository:
 
@@ -168,7 +168,8 @@ tests are built, not run. LHCb, Rec and DaVinci do not configure with `BUILD_TES
 (their CMakeLists use test targets that are then never created); LHCb's tests link
 `GaudiTestSuiteLib`, which Gaudi builds only with its tests; and Allen's installed config
 turns the tests on for Moore anyway. Their test tools (Catch2, pytest, coverage) are build
-requirements only. Detector and Lbcom build without tests; Allen builds its own. A recipe requires the
+requirements only. Detector and Lbcom build without tests; Allen with them (v9r4 sets up its test targets
+without checking BUILD_TESTING). A recipe requires the
 project below it, the externals of its `cmake/<Project>Dependencies.cmake`, the Python
 modules its python packages import (for Moore also scikit-learn and matplotlib, which its
 Hlt2Conf bandwidth test scripts import) and the data packages it finds with `find_data_package`. A data package is installed as `<prefix>/<name>/<version>`, where
@@ -192,9 +193,7 @@ defaults work around it. Each workaround goes when the project or lcg.bits fixes
 
 | Where | Workaround | Why |
 |---|---|---|
-| `detector.sh` | `Prepare` makes the installed `DetectorConfig.cmake` set `DETECTOR_USE_SIMPLE_CONDDB` before it includes `DetectorDependencies.cmake` | `DetectorDependencies.cmake` otherwise looks for GitCondDB in the projects using Detector, which is built with `simple_conddb_cxx` |
 | `rec.sh` | `XGBoost_EXTRA_INCLUDE_DIR` preset to xgboost's include directory | Rec's `FindXGBoost.cmake` requires rabit headers, which xgboost does not install and Rec does not include |
-| `python.sh`, `gdbm.sh` | A copy of lcg.bits' Python, built with GNU dbm (static) | Without GNU dbm, Python 3.12 writes Gaudi's `Gaudi.confdb2` with ndbm, as `Gaudi.confdb2.db` |
 | `defaults-lhcb.sh` | scikit-learn pinned by hand to LHCb's 1.5.2, with LHCb's dependencies | lcg.bits' 1.9.0 needs meson >= 1.9 (LHCb's is 1.3.2) and pyarrow |
 | `detector.sh` | `PostInstall` removes `bin/run` | Detector installs its wrapper for running from the build tree, which names only the build area |
 
@@ -209,8 +208,10 @@ packages' tags of its date, in these recipes.
 
 ## LHCb versions
 
-The externals are built at the versions of LHCb's own LCG flavour (now `LCG_108c`
-`LHCB_11`), not those of the LCG release the recipes come from. `defaults-lhcb.sh` carries
+The externals are built at the versions of LHCb's own LCG flavour (`LCG_108c` `LHCB_11` on
+the `main` and `LCG_108c` branches), not those of the LCG release the recipes come from. On
+the `LCG_110c` branch, for which LHCb has no flavour yet, they are lcg.bits' own, except
+DD4hep, tbb, lhapdf and powheg-box-v2, kept at LHCb's newer 108c versions. `defaults-lhcb.sh` carries
 them as overrides, generated between two marker lines by `tools/lcg-deltas.py` from
 LHCb's [lcg-toolchains](https://gitlab.cern.ch/lhcb-core/lcg-toolchains); entries written by
 hand outside the markers win (the LHCb projects, the LHCb generator variants, scikit-learn). To move to
@@ -253,6 +254,9 @@ when a tag or source does not follow the version: that needs an override by hand
 
 ## Files
 
+Package recipes are in [`recipes/`](recipes), one per package, as in lcg.bits; the
+root keeps the defaults profile, the CVMFS layout, [`patches/`](patches) and `tools/`.
+
 | File | Role |
 |---|---|
 | `defaults-lhcb.sh` | LHCb overlay on the stacks.bits base: the versions of LHCb's LCG flavour (generated), LHCb generator variants, and DD4hep built minimal (Geant4, LCIO and EDM4hep disabled) with Geant4 units. The CVMFS layout is in `cvmfs.yaml`. |
@@ -262,7 +266,6 @@ when a tag or source does not follow the version: that needs an override by hand
 | `gaudi.sh`, `detector.sh`, `lhcb.sh`, `lbcom.sh`, `rec.sh`, `allen.sh`, `moore.sh`, `davinci.sh` | The LHCb projects up to DaVinci ([The LHCb projects as bits packages](#the-lhcb-projects-as-bits-packages)). |
 | `fieldmap.sh`, `paramfiles.sh`, `prconfig.sh`, `raweventformat.sh`, `hlttck.sh`, `tmvaweights.sh`, `appconfig.sh`, `sprucingconfig.sh`, `qmtestfiles.sh` | The LHCb data packages the projects find. |
 | `lhcb-toolchains.sh`, `simple_conddb_cxx.sh` | LHCb's toolchain fragments (its lcg-toolchains repository), which the `lcg-view` toolchain includes, with `bits-toolchain.cmake`, which the projects build with; and the conditions reader Detector uses. |
-| `python.sh`, `gdbm.sh` | Temporary: lcg.bits' Python with GNU dbm (static), so that Python 3.12 writes Gaudi's `Gaudi.confdb2` with `dbm.gnu`. |
 
 ## More information
 

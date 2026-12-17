@@ -1,7 +1,7 @@
 package: Detector
 description: The LHCb detector description on DD4hep
 version: "%(tag_basename)s"
-tag: "v3r17"   # LHCb stack RTA/2026.08.30 (LCG 108c)
+tag: "v3r20"   # LHCb stack RTA/2026.12.04 (LCG 108c)
 source: https://gitlab.cern.ch/lhcb/Detector.git
 requires:
   # DetectorDependencies.cmake (DD4hep with Geant4 units: dd4hep_geant4_units in defaults-lhcb)
@@ -13,9 +13,10 @@ requires:
   - rapidyaml
   - jsonmcpp
   - Boost
-  - Vc
   - rangev3
   - tbb
+  # with ROOT >= 6.40
+  - pcre2
 build_requires:
   - lhcb-toolchains
   - "GCC-Toolchain:(?!osx)"
@@ -23,6 +24,14 @@ build_requires:
   - CMake
   - ninja
 license: GPL-3.0-only
+# What its modulefile adds (PostInstall), for the build environment too (init.sh):
+# a package built or tested on it sees what bits enter gives. Not GAUDI_PLUGIN_PATH:
+# unset, Gaudi finds plugins on LD_LIBRARY_PATH, and a project's build its own.
+env:
+  DETECTOR_PROJECT_ROOT: "$DETECTOR_ROOT"
+prepend_path:
+  PYTHONPATH: "$DETECTOR_ROOT/python"
+  ROOT_INCLUDE_PATH: "$DETECTOR_ROOT/include"
 ---
 #!/bin/bash -e
 . $(bits-include CMakeRecipe)
@@ -40,10 +49,6 @@ function Configure() {
 
 function Prepare() {
   rsync -a --delete "${SOURCEDIR}"/ ./ || return
-  # Detector's installed config picks simple_conddb_cxx or GitCondDB on a variable its
-  # consumers never get (so they ask for GitCondDB): record the value Detector used.
-  perl -i -pe 'print "set(DETECTOR_USE_SIMPLE_CONDDB \@DETECTOR_USE_SIMPLE_CONDDB\@)\n" if /^include\(.*DetectorDependencies\.cmake/' cmake/DetectorConfig.cmake.in
-  grep -q '^set(DETECTOR_USE_SIMPLE_CONDDB' cmake/DetectorConfig.cmake.in
 }
 
 function PostInstall() {
