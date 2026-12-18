@@ -23,7 +23,6 @@ requires:
   # Python modules its python packages import
   - pyeda
   - lxml
-  - pyzmq
 build_requires:
   - lhcb-toolchains
   - "GCC-Toolchain:(?!osx)"
