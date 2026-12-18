@@ -21,7 +21,7 @@ requires:
   - pybind11
   - ROOT
   # Python modules its python packages import
-  - pyeda
+  - pydantic
   - lxml
 build_requires:
   - lhcb-toolchains
